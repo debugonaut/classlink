@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { BATCHES } from '@/lib/constants';
+import { Link2, ChevronLeft } from 'lucide-react';
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -38,8 +39,8 @@ export default function OnboardingPage() {
             borderRadius: '12px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 4px 20px rgba(59,130,246,0.5)',
-            fontSize: '20px'
-          }}>🔗</div>
+          }}>
+            <Link2 size={22} color="#fff" strokeWidth={2.5} /></div>
           <span style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '-0.03em', color: '#f0f4ff' }}>
             Class<span style={{ color: '#3b82f6' }}>Link</span>
           </span>
@@ -96,7 +97,7 @@ export default function OnboardingPage() {
         {step === 2 && selectedDiv && (
           <>
             <button onClick={() => setStep(1)} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '13px', marginBottom: '16px', padding: '0', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              ← Back
+              <ChevronLeft size={16} /> Back
             </button>
             <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '6px', color: '#f0f4ff' }}>
               Which batch are you in?

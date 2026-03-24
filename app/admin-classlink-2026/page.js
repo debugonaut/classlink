@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ADMIN_PASSWORD } from '@/lib/constants';
+import { Lock, Trash2, CheckCircle, AlertTriangle, ExternalLink, RefreshCw } from 'lucide-react';
 
 function formatTs(iso) {
   if (!iso) return '—';
@@ -50,7 +51,7 @@ export default function AdminPage() {
       <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 16px' }}>
         <div className="card" style={{ width: '100%', maxWidth: '360px', padding: '32px 28px' }}>
           <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-            <div style={{ fontSize: '32px', marginBottom: '8px' }}>🔐</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}><Lock size={32} color="#475569" strokeWidth={1.5} /></div>
             <h1 style={{ fontSize: '20px', fontWeight: 700 }}>Admin Panel</h1>
             <p style={{ fontSize: '13px', color: '#475569', marginTop: '4px' }}>ClassLink · MIT AOE</p>
           </div>
@@ -101,19 +102,19 @@ export default function AdminPage() {
             <p style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>Auto-refreshes every 10 seconds</p>
           </div>
           <button className="btn-ghost" onClick={fetchAll} disabled={loading}>
-            {loading ? <span className="spinner" /> : '↻ Refresh'}
+            {loading ? <span className="spinner" /> : <><RefreshCw size={14} /> Refresh</>}
           </button>
         </div>
 
         {!supabase && (
           <div style={{ padding: '14px 16px', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '12px', marginBottom: '20px' }}>
-            <p style={{ fontSize: '13px', color: '#fbbf24' }}>⚠️ <strong>Database not configured.</strong> Connect Supabase to see live data.</p>
+            <p style={{ fontSize: '13px', color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}><AlertTriangle size={14} /><strong>Database not configured.</strong> Connect Supabase to see live data.</p>
           </div>
         )}
 
         {links.length === 0 && supabase && !loading && (
           <div className="card" style={{ padding: '48px 24px', textAlign: 'center' }}>
-            <div style={{ fontSize: '40px', marginBottom: '12px' }}>✅</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}><CheckCircle size={48} color="#10b981" strokeWidth={1.5} /></div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#f0f4ff', marginBottom: '4px' }}>All clear</div>
             <div style={{ fontSize: '14px', color: '#475569' }}>No active meeting links right now.</div>
           </div>
@@ -147,15 +148,15 @@ export default function AdminPage() {
                     <td style={{ padding: '12px', color: '#64748b', whiteSpace: 'nowrap' }}>{formatTs(l.created_at)}</td>
                     <td style={{ padding: '12px', color: '#64748b', whiteSpace: 'nowrap' }}>{formatTs(l.expires_at)}</td>
                     <td style={{ padding: '12px', maxWidth: '180px' }}>
-                      <a href={l.meeting_url} target="_blank" rel="noopener noreferrer"
-                        style={{ color: '#3b82f6', fontSize: '12px', textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
-                        Open ↗
-                      </a>
+                       <a href={l.meeting_url} target="_blank" rel="noopener noreferrer"
+                         style={{ color: '#3b82f6', fontSize: '12px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                         Open <ExternalLink size={11} />
+                       </a>
                     </td>
                     <td style={{ padding: '12px' }}>
-                      <button className="btn-danger" onClick={() => deleteLink(l.id)} style={{ whiteSpace: 'nowrap' }}>
-                        🗑 Delete
-                      </button>
+                      <button className="btn-danger" onClick={() => deleteLink(l.id)} style={{ whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                         <Trash2 size={13} /> Delete
+                       </button>
                     </td>
                   </tr>
                 ))}

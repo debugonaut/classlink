@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { TEACHERS, BATCHES } from '@/lib/constants';
+import { Link2, BookOpen, FlaskConical, Send, Pencil, Trash2, FileText } from 'lucide-react';
 
 function formatDateTime(iso) {
   if (!iso) return '—';
@@ -229,9 +230,9 @@ export default function TeacherPage() {
                   <label className="input-label">Session Type</label>
                   <div style={{ display: 'flex', gap: '8px', marginBottom: sessionType === 'lab' ? '12px' : '0' }}>
                     {[
-                      { id: 'theory', label: '📖 Theory / Lecture', desc: 'Entire division' },
-                      { id: 'lab',    label: '🔬 Lab / Practical',  desc: 'Specific batches' },
-                    ].map(({ id, label, desc }) => (
+                      { id: 'theory', icon: <BookOpen size={14} />, label: 'Theory / Lecture', desc: 'Entire division' },
+                      { id: 'lab',    icon: <FlaskConical size={14} />, label: 'Lab / Practical',  desc: 'Specific batches' },
+                    ].map(({ id, icon, label, desc }) => (
                       <button key={id} type="button"
                         onClick={() => { setSessionType(id); setSelectedBatches([]); }}
                         style={{
@@ -241,7 +242,7 @@ export default function TeacherPage() {
                           color: sessionType === id ? '#34d399' : '#64748b',
                           cursor: 'pointer', transition: 'all 0.2s',
                         }}>
-                        <div style={{ fontSize: '13px', fontWeight: 700 }}>{label}</div>
+                        <div style={{ fontSize: '13px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>{icon}{label}</div>
                         <div style={{ fontSize: '11px', opacity: 0.7, marginTop: '2px' }}>{desc}</div>
                       </button>
                     ))}
@@ -328,8 +329,8 @@ export default function TeacherPage() {
               {postError && <p style={{ fontSize: '13px', color: '#f87171', marginBottom: '12px' }}>{postError}</p>}
               {postSuccess && <p style={{ fontSize: '14px', color: '#34d399', fontWeight: 600, marginBottom: '12px' }}>✓ Link posted successfully!</p>}
 
-              <button className="btn-primary" type="submit" disabled={posting} style={{ width: '100%', padding: '14px' }}>
-                {posting ? <span className="spinner" /> : '📤 POST LINK'}
+              <button className="btn-primary" type="submit" disabled={posting} style={{ width: '100%', padding: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                {posting ? <span className="spinner" /> : <><Send size={15} /> POST LINK</>}
               </button>
             </form>
 
@@ -367,12 +368,12 @@ export default function TeacherPage() {
                           <div style={{ fontSize: '12px', color: '#475569', marginBottom: '8px', wordBreak: 'break-all' }}>
                             {link.meeting_url.substring(0, 50)}…
                           </div>
-                          {link.note && <div style={{ fontSize: '12px', color: '#fbbf24', marginBottom: '8px' }}>📝 {link.note}</div>}
+                          {link.note && <div style={{ fontSize: '12px', color: '#fbbf24', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}><FileText size={11} /> {link.note}</div>}
                           <div style={{ display: 'flex', gap: '8px' }}>
-                            <button className="btn-ghost" style={{ fontSize: '13px' }} onClick={() => {
+                            <button className="btn-ghost" style={{ fontSize: '13px', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => {
                               setEditId(link.id); setEditUrl(link.meeting_url); setEditNote(link.note || '');
-                            }}>✏️ Edit</button>
-                            <button className="btn-danger" onClick={() => deleteLink(link.id)}>🗑 Delete</button>
+                            }}><Pencil size={13} /> Edit</button>
+                            <button className="btn-danger" style={{ display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => deleteLink(link.id)}><Trash2 size={13} /> Delete</button>
                           </div>
                         </div>
                       )}

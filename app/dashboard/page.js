@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { getTodaySlots, linkMatchesStudent, isSlotEnded } from '@/lib/timetable';
+import { Link2, Settings, Clock, ExternalLink, FileText, Sunset, CalendarOff, AlertTriangle } from 'lucide-react';
 
 const DAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -59,8 +60,8 @@ function SlotCard({ slot, link }) {
             </div>
           </div>
           <div style={{ textAlign: 'right', flexShrink: 0 }}>
-            <div className="pulse-wait" style={{ fontSize: '12px', color: '#475569', whiteSpace: 'nowrap' }}>
-              ⏳ Waiting for link…
+            <div className="pulse-wait" style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#475569', whiteSpace: 'nowrap' }}>
+              <Clock size={12} /> Waiting for link…
             </div>
           </div>
         </div>
@@ -75,6 +76,11 @@ function SlotCard({ slot, link }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
             <div className="live-dot" />
             <span style={{ fontSize: '12px', color: '#34d399', fontWeight: 600 }}>LINK POSTED</span>
+            {link.created_at && (
+              <span style={{ fontSize: '11px', color: '#475569' }}>
+                at {new Date(link.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}
+              </span>
+            )}
           </div>
           <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 600, marginBottom: '4px' }}>
             {slot.start} – {slot.end}
@@ -82,20 +88,14 @@ function SlotCard({ slot, link }) {
           <div style={{ fontSize: '18px', fontWeight: 700, color: '#f0f4ff' }}>{slot.subject}</div>
           <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '2px' }}>{link.teacher_name || slot.teacherName}</div>
           {link.note && (
-            <div style={{ marginTop: '8px', fontSize: '13px', color: '#fbbf24', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '8px', padding: '6px 10px' }}>
-              📝 {link.note}
+            <div style={{ marginTop: '8px', fontSize: '13px', color: '#fbbf24', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '8px', padding: '6px 10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <FileText size={12} /> {link.note}
             </div>
           )}
-          <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
-            <span className="badge badge-green" style={{ textTransform: 'capitalize' }}>{slot.type}</span>
-            {link.batches && !link.batches.includes('ALL') && link.batches.map(b => (
-              <span key={b} className="badge badge-blue">{b}</span>
-            ))}
-          </div>
         </div>
         <div style={{ flexShrink: 0 }}>
-          <a className="btn-join" href={link.meeting_url} target="_blank" rel="noopener noreferrer">
-            <span>↗</span> JOIN CLASS
+          <a className="btn-join" href={link.meeting_url} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <ExternalLink size={14} /> JOIN CLASS
           </a>
         </div>
       </div>
@@ -209,8 +209,7 @@ export default function Dashboard() {
               background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
               borderRadius: '9px',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '16px',
-            }}>🔗</div>
+            }}><Link2 size={18} color="#fff" strokeWidth={2.5} /></div>
             <span style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Class<span style={{ color: '#3b82f6' }}>Link</span>
             </span>
@@ -230,7 +229,7 @@ export default function Dashboard() {
               fontSize: '14px',
               transition: 'all 0.2s',
             }} onMouseEnter={e => e.currentTarget.style.color='#94a3b8'} onMouseLeave={e => e.currentTarget.style.color='#64748b'}>
-              ⚙
+              <Settings size={16} />
             </button>
           </div>
         </div>
@@ -244,7 +243,7 @@ export default function Dashboard() {
               {formatDate(new Date())}
             </div>
             <div style={{ fontSize: '22px', fontWeight: 800, color: '#f0f4ff', marginTop: '2px' }}>
-              {isWknd ? 'No Classes Today 🎉' : "Today's Schedule"}
+              {isWknd ? 'No Classes Today' : "Today's Schedule"}
             </div>
           </div>
           {!isWknd && (
@@ -258,7 +257,7 @@ export default function Dashboard() {
         {/* Weekend message */}
         {isWknd && (
           <div className="card" style={{ padding: '32px 24px', textAlign: 'center' }}>
-            <div style={{ fontSize: '48px', marginBottom: '12px' }}>🌅</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}><Sunset size={48} color="#f59e0b" strokeWidth={1.5} /></div>
             <div style={{ fontSize: '18px', fontWeight: 700, color: '#f0f4ff', marginBottom: '6px' }}>It's the weekend!</div>
             <div style={{ fontSize: '14px', color: '#64748b' }}>No classes scheduled. Enjoy your break.</div>
           </div>
@@ -267,7 +266,7 @@ export default function Dashboard() {
         {/* No slots for today */}
         {!isWknd && slots.length === 0 && (
           <div className="card" style={{ padding: '32px 24px', textAlign: 'center' }}>
-            <div style={{ fontSize: '48px', marginBottom: '12px' }}>📅</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}><CalendarOff size={48} color="#475569" strokeWidth={1.5} /></div>
             <div style={{ fontSize: '17px', fontWeight: 700, color: '#f0f4ff', marginBottom: '6px' }}>No classes scheduled</div>
             <div style={{ fontSize: '14px', color: '#64748b' }}>Nothing in the timetable for {batch} today.</div>
           </div>
@@ -285,8 +284,8 @@ export default function Dashboard() {
         {/* Supabase not configured warning */}
         {!supabase && !isWknd && (
           <div style={{ marginTop: '20px', padding: '14px 16px', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '12px' }}>
-            <p style={{ fontSize: '13px', color: '#fbbf24', fontWeight: 500 }}>
-              ⚠️ <strong>Database not connected.</strong> Showing timetable skeleton only — live links won't appear until Supabase is configured.
+            <p style={{ fontSize: '13px', color: '#fbbf24', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <AlertTriangle size={14} /> <strong>Database not connected.</strong> Showing timetable skeleton only — live links won't appear until Supabase is configured.
             </p>
           </div>
         )}
